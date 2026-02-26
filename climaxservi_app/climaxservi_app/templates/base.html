@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or "CLIMAXSERVI SAS" }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background:#f6f6f6; }
+    .topbar { background:#0b4ea2; color:white; padding:12px 16px; }
+    .wrap { max-width: 980px; margin: 18px auto; padding: 0 16px; }
+    .card { background:white; border:1px solid #ddd; border-radius:10px; padding:16px; }
+    .row { display:flex; gap:12px; flex-wrap: wrap; }
+    .col { flex:1; min-width: 220px; }
+    label { font-size: 12px; color:#444; display:block; margin-bottom:6px; }
+    input, select, textarea { width:100%; padding:10px; border:1px solid #ccc; border-radius:8px; }
+    button { padding:10px 14px; border:0; border-radius:8px; background:#0b4ea2; color:white; cursor:pointer; }
+    button.secondary { background:#666; }
+    .nav { margin-top:10px; display:flex; gap:10px; }
+    .error { background:#ffe8e8; border:1px solid #ffb3b3; padding:10px; border-radius:8px; color:#900; margin-bottom:12px; }
+    table { width:100%; border-collapse: collapse; }
+    th, td { border:1px solid #ddd; padding:8px; }
+    th { background:#f2f2f2; }
+    .right { text-align:right; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <b>CLIMAXSERVI SAS</b> — NIT 9018704938
+  </div>
+  <div class="wrap">
+    <div class="nav">
+      <a href="/clientes/nuevo"><button class="secondary">Crear cliente</button></a>
+      <a href="/documentos/nuevo"><button>Crear documento</button></a>
+    </div>
+    <br>
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

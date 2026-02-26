@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Crear cliente</h2>
+
+  {% if error %}
+    <div class="error">{{ error }}</div>
+  {% endif %}
+
+  <form method="post">
+    <div class="row">
+      <div class="col">
+        <label>Nombre / Razón social *</label>
+        <input name="nombre" value="{{ (form.nombre if form else '') }}" required>
+      </div>
+      <div class="col">
+        <label>NIT / CC *</label>
+        <input name="doc" value="{{ (form.doc if form else '') }}" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label>Teléfono</label>
+        <input name="telefono" value="{{ (form.telefono if form else '') }}">
+      </div>
+      <div class="col">
+        <label>Email</label>
+        <input name="email" value="{{ (form.email if form else '') }}">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label>Dirección</label>
+        <input name="direccion" value="{{ (form.direccion if form else '') }}">
+      </div>
+      <div class="col">
+        <label>Ciudad</label>
+        <input name="ciudad" value="{{ (form.ciudad if form else '') }}">
+      </div>
+    </div>
+
+    <br>
+    <button type="submit">Guardar cliente</button>
+  </form>
+</div>
+{% endblock %}

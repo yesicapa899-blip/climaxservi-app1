@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    @page { size: A4; margin: 18mm; }
+    body { font-family: Arial, sans-serif; font-size: 12px; color:#111; }
+
+    .watermark {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 420px;
+      opacity: 0.08;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .header {
+      display:flex;
+      justify-content: space-between;
+      align-items:flex-start;
+      margin-bottom: 10mm;
+    }
+
+    .logo { width: 140px; height:auto; }
+
+    table { width:100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border:1px solid #ddd; padding: 7px; }
+    th { background:#f3f3f3; }
+    .right { text-align:right; }
+    .box { border:1px solid #ddd; padding:10px; border-radius: 6px; }
+    .total { font-size: 14px; font-weight: bold; margin-top: 10px; }
+    .muted { color:#444; }
+  </style>
+</head>
+<body>
+
+  <img class="watermark" src="{{ watermark_url }}" alt="watermark">
+
+  <div class="header">
+    <div>
+      <h2 style="margin:0 0 4px 0;">{{ doc_title }}</h2>
+      <div><b>CLIMAXSERVI SAS</b></div>
+      <div class="muted">NIT: 9018704938</div>
+    </div>
+    <div>
+      <img class="logo" src="{{ logo_url }}" alt="logo">
+    </div>
+  </div>
+
+  <div class="box">
+    <div><b>Cliente:</b> {{ cliente_nombre }}</div>
+    <div><b>NIT/CC:</b> {{ cliente_doc }}</div>
+    <div><b>Fecha:</b> {{ fecha }}</div>
+    <div><b>No:</b> {{ numero }}</div>
+    {% if observaciones %}
+      <div style="margin-top:6px;"><b>Observaciones:</b> {{ observaciones }}</div>
+    {% endif %}
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Detalle</th>
+        <th class="right">Cant.</th>
+        <th class="right">V/Unit (COP)</th>
+        <th class="right">Subtotal (COP)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>{{ item.descripcion }}</td>
+        <td class="right">{{ item.cantidad }}</td>
+        <td class="right">{{ item.v_unit_cop }}</td>
+        <td class="right">{{ item.subtotal_cop }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="right total">
+    TOTAL: {{ total_cop }}
+  </div>
+
+</body>
+</html>

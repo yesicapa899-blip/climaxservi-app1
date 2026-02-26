@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Crear documento</h2>
+
+  {% if clientes|length == 0 %}
+    <div class="error">
+      No hay clientes registrados. Primero crea un cliente.
+    </div>
+    <a href="/clientes/nuevo"><button>Crear cliente</button></a>
+  {% else %}
+
+  <form method="post" id="docForm">
+    <div class="row">
+      <div class="col">
+        <label>Tipo</label>
+        <select name="tipo">
+          <option value="FAC">Factura</option>
+          <option value="COT">Cotización</option>
+          <option value="CC">Cuenta de cobro</option>
+        </select>
+      </div>
+
+      <div class="col">
+        <label>Fecha</label>
+        <input name="fecha" type="date">
+      </div>
+
+      <div class="col">
+        <label>Cliente</label>
+        <select name="cliente_id" required>
+          {% for c in clientes %}
+            <option value="{{ c.id }}">{{ c.nombre }} — {{ c.doc }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <br>
+
+    <h3>Ítems</h3>
+    <table id="itemsTable">
+      <thead>
+        <tr>
+          <th>Detalle</th>
+          <th class="right" style="width:120px;">Cant.</th>
+          <th class="right" style="width:160px;">V/Unit (COP)</th>
+          <th class="right" style="width:160px;">Subtotal</th>
+          <th style="width:90px;">Acción</th>
+        </tr>
+      </thead>
+      <tbody id="itemsBody"></tbody>
+    </table>
+
+    <div style="margin-top:10px; display:flex; gap:10px;">
+      <button type="button" onclick="addRow()">+ Agregar fila</button>
+      <button type="button" class="secondary" onclick="addExample()">Agregar ejemplo</button>
+    </div>
+
+    <br>
+
+    <div class="row">
+      <div class="col">
+        <label>Observaciones</label>
+        <textarea name="observaciones" rows="3"></textarea>
+      </div>
+      <div class="col">
+        <label>Total (COP)</label>
+        <input id="totalView" value="0" readonly>
+      </div>
+    </div>
+
+    <br>
+    <button type="submit">Guardar y descargar PDF</button>
+  </form>
+
+  {% endif %}
+</div>
+
+<script>
+  function copFormat(n) {
+    n = Number(n || 0);
+    return n.toLocaleString('es-CO');
+  }
+
+  function parseCOP(v) {
+    if (!v) return 0;
+    return Number(String(v).replaceAll('.', '').replaceAll(',', '').replaceAll(' ', '')) || 0;
+  }
+
+  function recalc() {
+    let total = 0;
+    document.querySelectorAll('#itemsBody tr').forEach(tr => {
+      const cant = parseInt(tr.querySelector('input[name="cantidad[]"]').value || '0', 10);
+      const vunit = parseCOP(tr.querySelector('input[name="v_unit[]"]').value);
+      const subtotal = cant * vunit;
+      total += subtotal;
+      tr.querySelector('.subtotalCell').innerText = copFormat(subtotal);
+    });
+    document.getElementById('totalView').value = copFormat(total);
+  }
+
+  function addRow(desc = "", cant = 1, vunit = "") {
+    const tbody = document.getElementById('itemsBody');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><input name="descripcion[]" value="${desc}" placeholder="Ej: Mantenimiento A/A" required></td>
+      <td class="right"><input name="cantidad[]" type="number" min="1" value="${cant}" required></td>
+      <td class="right"><input name="v_unit[]" value="${vunit}" placeholder="Ej: 350000" required></td>
+      <td class="right subtotalCell">0</td>
+      <td><button type="button" class="secondary" onclick="removeRow(this)">Quitar</button></td>
+    `;
+    tbody.appendChild(tr);
+
+    tr.querySelectorAll('input').forEach(inp => {
+      inp.addEventListener('input', recalc);
+    });
+
+    recalc();
+  }
+
+  function removeRow(btn) {
+    btn.closest('tr').remove();
+    recalc();
+  }
+
+  function addExample() {
+    addRow("Mantenimiento A/A", 1, "350000");
+    addRow("Revisión técnica", 1, "120000");
+  }
+
+  // fila inicial
+  addRow();
+</script>
+{% endblock %}
